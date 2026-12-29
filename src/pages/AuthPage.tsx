@@ -50,6 +50,13 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
           },
         });
         if (signUpError) throw signUpError;
+        if (data.session && !data.user?.email_confirmed_at) {
+          // If Supabase has email confirmation disabled, discard the implicit
+          // session and keep the user on the confirmation step.
+          await supabase.auth.signOut();
+          setConfirmation(true);
+          return;
+        }
         if (data.session) {
           const acceptanceError = await recordLegalAcceptance(data.session.user);
           if (acceptanceError) {

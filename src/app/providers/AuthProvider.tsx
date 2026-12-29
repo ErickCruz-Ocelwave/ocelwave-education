@@ -46,8 +46,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: session?.user ?? null,
     signIn: async (email, password) => {
       if (!supabase) return { error: new Error('Supabase is not configured') };
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      return { error };
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) return { error };
+      // Defense in depth: do not allow an unconfirmed account into the app even
+      // if email confirmation was accidentally disabled in the Supabase project.
+      if (data.user && !data.user.email_confirmed_at) {
+        await supabase.auth.signOut();
+        return { error: new Error('Email not confirmed') };
+      }
+      return { error: null };
     },
     signOut: async () => {
       if (!supabase) return { error: new Error('Supabase is not configured') };
