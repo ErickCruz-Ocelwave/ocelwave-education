@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { TiltCard } from '../components/TiltCard';
 import { SupportProject } from '../components/SupportProject';
+import { useAuth } from '../app/providers/AuthProvider';
 
 const socialLinks = [
   { label: 'X', url: 'https://x.com/Ocelwave' },
@@ -13,6 +14,7 @@ const socialLinks = [
 
 export function LandingPage() {
   const { t } = useTranslation();
+  const { status } = useAuth();
   const categories = t('categories', { returnObjects: true }) as string[];
   const categoryDescriptions = t('categoryDescriptions', { returnObjects: true }) as string[];
   const visualCategories = t('visual.categories', { returnObjects: true }) as string[];
@@ -34,9 +36,11 @@ export function LandingPage() {
             <Link className="button button-primary" to="/library">
               {t('hero.primary')} <span aria-hidden="true">↗</span>
             </Link>
-            <Link className="button button-quiet" to="/register">
-              {t('hero.secondary')} <span aria-hidden="true">→</span>
-            </Link>
+            {(status === 'anonymous' || status === 'unconfigured') && (
+              <Link className="button button-quiet" to="/register">
+                {t('hero.secondary')} <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
           <p className="hero-note"><span aria-hidden="true">✳</span>{t('hero.note')}</p>
         </Reveal>

@@ -8,7 +8,7 @@ import { supabase } from '../lib/supabase';
 
 export function SiteHeader() {
   const { t } = useTranslation();
-  const { user, signOut } = useAuth();
+  const { user, status, signOut } = useAuth();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [canManageResources, setCanManageResources] = useState(false);
@@ -37,6 +37,19 @@ export function SiteHeader() {
   };
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    closeMenu();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMenu();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
 
   return (
     <header className="site-header">
@@ -78,14 +91,14 @@ export function SiteHeader() {
                 <Link className="login-link" onClick={closeMenu} to="/account">{t('nav.account')}</Link>
                 <button className="language-button" onClick={() => { void signOut(); closeMenu(); }} type="button">{t('nav.logout')}</button>
               </>
-            ) : (
+            ) : status === 'anonymous' || status === 'unconfigured' ? (
               <>
                 <Link className="login-link" onClick={closeMenu} to="/login">{t('nav.login')}</Link>
                 <Link className="button button-small button-outline" onClick={closeMenu} to="/register">
                   {t('nav.register')} <span aria-hidden="true">↗</span>
                 </Link>
               </>
-            )}
+            ) : null}
           </div>
         </nav>
       </div>
