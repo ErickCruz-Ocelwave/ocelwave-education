@@ -1,0 +1,164 @@
+{
+  "documentTitle": "Ocelwave Education — El conocimiento tecnológico, más cerca",
+  "nav": {
+    "library": "Biblioteca",
+    "community": "Comunidad",
+    "about": "El proyecto",
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "account": "Mi cuenta",
+    "logout": "Cerrar sesión",
+    "menu": "Abrir navegación",
+    "closeMenu": "Cerrar navegación",
+    "language": "Cambiar idioma",
+    "primary": "Navegación principal",
+    "homeAria": "Ocelwave Education — inicio"
+  },
+  "hero": {
+    "eyebrow": "TECNOLOGÍA · APRENDIZAJE · COMUNIDAD",
+    "titleA": "El conocimiento",
+    "titleB": "tecnológico,",
+    "titleC": "más cerca.",
+    "description": "Explora guías, documentación y recursos para aprender, construir y avanzar en tecnología.",
+    "primary": "Explorar biblioteca",
+    "secondary": "Crear cuenta gratis",
+    "note": "Recursos seleccionados. Conversaciones con propósito."
+  },
+  "visual": {
+    "label": "UN PUNTO DE PARTIDA",
+    "title": "Aprende a tu ritmo.",
+    "description": "Encuentra recursos organizados por disciplina y nivel.",
+    "browse": "Explorar disciplinas",
+    "categories": [
+      "Ciberseguridad",
+      "Programación y desarrollo",
+      "Inteligencia artificial"
+    ]
+  },
+  "intro": {
+    "index": "01 / EXPLORA",
+    "title": "Explora por disciplina.",
+    "description": "Encuentra recursos organizados para aprender a tu ritmo.",
+    "more": "Ver biblioteca"
+  },
+  "categories": [
+    "Informática y tecnologías",
+    "Startups y emprendimiento",
+    "Ciencia, innovación y matemáticas",
+    "Ciberseguridad y hacking",
+    "Infraestructura tecnológica",
+    "Programación, hardware e IA"
+  ],
+  "categoryDescriptions": [
+    "Informática general y herramientas de ofimática.",
+    "Ideas y aprendizaje alrededor de startups.",
+    "Ciencia, innovación y fundamentos matemáticos.",
+    "Seguridad digital y hacking ético.",
+    "Infraestructura y servicios tecnológicos.",
+    "Software, computación, arquitectura e inteligencia artificial."
+  ],
+  "community": {
+    "index": "02 / CONECTA",
+    "eyebrow": "APRENDER TAMBIÉN ES CONECTAR",
+    "title": "Las preguntas también hacen avanzar.",
+    "description": "Encuentra comunidades por intereses para conversar sobre tecnología, compartir dudas y sugerir los recursos que te gustaría ver.",
+    "detail": "Un espacio complementario para las conversaciones que nacen al aprender.",
+    "cta": "Conocer la comunidad",
+    "topicsLabel": "CONVERSACIONES ALREDEDOR DE",
+    "panelCaption": "APRENDIZAJE EN COMUNIDAD",
+    "topics": [
+      "Guías y recursos",
+      "Dudas e ideas",
+      "Proyectos y tecnología"
+    ]
+  },
+  "resources": {
+    "index": "03 / CONSTRUYE",
+    "eyebrow": "CONOCIMIENTO PARA PONER EN PRÁCTICA",
+    "title": "Aprender empieza por encontrar.",
+    "description": "Guías, manuales y documentación seleccionada para acompañar tu aprendizaje.",
+    "coverLineOne": "El conocimiento",
+    "coverLineTwo": "tecnológico,",
+    "coverLineThree": "más cerca.",
+    "coverFooter": "OCELWAVE EDUCATION",
+    "formats": [
+      "Guías",
+      "Manuales",
+      "Documentación",
+      "Recursos tecnológicos"
+    ]
+  },
+  "founder": {
+    "index": "04 / INICIATIVA",
+    "eyebrow": "UNA INICIATIVA DE OCELWAVE",
+    "title": "Hecho para acercar el conocimiento.",
+    "description": "Un proyecto creado para facilitar el acceso al conocimiento tecnológico.",
+    "link": "Conoce al fundador",
+    "socials": "Sigue a Ocelwave"
+  },
+  "footer": {
+    "line": "Conocimiento tecnológico, más cerca.",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "contact": "Fundador",
+    "rights": "Todos los derechos reservados."
+  },
+  "auth": {
+    "loginIndex": "01 / ACCESO",
+    "registerIndex": "01 / CUENTA",
+    "loginEyebrow": "VUELVE A TU ESPACIO",
+    "registerEyebrow": "EMPIEZA A APRENDER",
+    "loginTitle": "Qué bueno verte de nuevo.",
+    "registerTitle": "Crea tu cuenta gratis.",
+    "loginDescription": "Inicia sesión para guardar recursos y participar en la comunidad.",
+    "registerDescription": "Guarda recursos, crea tu perfil y participa en conversaciones sobre tecnología.",
+    "notConfigured": "La autenticación todavía no está conectada a un proyecto Supabase.",
+    "genericError": "No pudimos completar la solicitud. Revisa los datos e inténtalo de nuevo.",
+    "confirmEmail": "Revisa tu correo para confirmar la cuenta antes de iniciar sesión.",
+    "displayName": "Nombre visible",
+    "username": "Nombre de usuario",
+    "usernameHint": "De 3 a 24 caracteres: letras minúsculas, números y guion bajo.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Usa al menos 12 caracteres.",
+    "submitting": "Un momento…",
+    "registerButton": "Crear cuenta",
+    "loginButton": "Iniciar sesión",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "noAccount": "¿Todavía no tienes cuenta?",
+    "loginLink": "Inicia sesión",
+    "registerLink": "Regístrate"
+  },
+  "account": {
+    "index": "01 / CUENTA",
+    "eyebrow": "TU ESPACIO EN OCELWAVE",
+    "title": "Mi cuenta.",
+    "description": "Tu sesión está activa. La edición de perfil se habilitará en la siguiente fase.",
+    "email": "CORREO DE ACCESO",
+    "emailConfirmed": "Correo confirmado",
+    "emailPending": "Correo pendiente de confirmación",
+    "profile": "PERFIL",
+    "profileLoading": "Cargando perfil…",
+    "profileUnavailable": "No pudimos cargar el perfil.",
+    "profileComingNext": "Los intereses, la privacidad del perfil y las comunidades se configurarán en una fase posterior.",
+    "signOut": "Cerrar sesión"
+  },
+  "comingSoon": {
+    "eyebrow": "EN CONSTRUCCIÓN, POR FASES",
+    "libraryTitle": "La biblioteca está tomando forma.",
+    "libraryDescription": "Aquí encontrarás guías, documentación y recursos organizados por disciplina.",
+    "communityTitle": "La comunidad está tomando forma.",
+    "communityDescription": "Estamos preparando espacios de conversación por intereses, alrededor del aprendizaje tecnológico.",
+    "loginTitle": "El acceso estará disponible pronto.",
+    "loginDescription": "La autenticación y los perfiles se habilitarán en una fase posterior.",
+    "registerTitle": "Tu cuenta estará disponible pronto.",
+    "registerDescription": "La creación de cuentas se habilitará cuando la autenticación esté configurada.",
+    "notFoundTitle": "Esta ruta todavía no existe.",
+    "notFoundDescription": "Vuelve al inicio para seguir explorando Ocelwave Education.",
+    "privacyTitle": "Aviso de privacidad.",
+    "privacyDescription": "Consulta la información sobre los datos que se procesan al utilizar Ocelwave Education, las finalidades del tratamiento y los medios de contacto.",
+    "termsTitle": "Términos de uso.",
+    "termsDescription": "Consulta las condiciones para utilizar la biblioteca, las cuentas y las comunidades de Ocelwave Education.",
+    "back": "Volver al inicio"
+  }
+}
