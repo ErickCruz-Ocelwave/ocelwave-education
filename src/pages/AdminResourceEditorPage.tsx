@@ -139,6 +139,7 @@ export function AdminResourceEditorPage() {
       return;
     }
     setSaving(true);
+    let saveStage = 'preparing resource data';
     try {
       const baseValues = {
         title: title.trim(), slug: slug.trim() || makeSlug(title), summary: summary.trim(), description: description.trim(),
@@ -149,6 +150,7 @@ export function AdminResourceEditorPage() {
       };
       let currentId = resourceId;
       if (!currentId) {
+        saveStage = 'creating resource record in public.resources';
         const { data, error: createError } = await client.from('resources').insert({ ...baseValues, status: 'draft', created_by: user.id }).select('id').single();
         if (createError || !data) throw createError ?? new Error('Could not create resource');
         currentId = data.id;
@@ -156,6 +158,7 @@ export function AdminResourceEditorPage() {
 
       const upload = async (bucket: string, file: File | null, oldPath: string | null, fileName: string) => {
         if (!file || !currentId) return oldPath;
+        saveStage = `uploading ${fileName} to Storage bucket ${bucket}`;
         const path = `${user.id}/${currentId}/${fileName}`;
         const { error: uploadError } = await client.storage.from(bucket).upload(path, file, { upsert: true, contentType: file.type });
         if (uploadError) throw uploadError;
@@ -169,6 +172,7 @@ export function AdminResourceEditorPage() {
       const previewPath = await upload('resource-previews', previewFile, existing?.preview_file_path ?? null, 'preview.pdf');
       const coverPath = await upload('resource-covers', coverFile, existing?.cover_path ?? null, `cover${coverFile ? `.${coverFile.name.split('.').pop()?.toLowerCase() || 'webp'}` : ''}`);
       const nextStatus = publish ? 'published' : 'draft';
+      saveStage = `updating resource record in public.resources (${nextStatus})`;
       const { error: updateError } = await client.from('resources').update({
         ...baseValues, full_file_path: fullPath, preview_file_path: previewPath, cover_path: coverPath,
         status: nextStatus, published_at: publish ? new Date().toISOString() : null,
@@ -176,8 +180,16 @@ export function AdminResourceEditorPage() {
       if (updateError) throw updateError;
       navigate('/admin/resources', { replace: true });
     } catch (caught) {
-      const detail = caught instanceof Error ? caught.message : String(caught);
-      setMessage(`${english ? 'Save failed:' : 'No se pudo guardar:'} ${detail}`);
+      const error = caught as { message?: unknown; details?: unknown; hint?: unknown; code?: unknown; error?: unknown };
+      const parts = [
+        typeof error?.message === 'string' ? error.message : '',
+        typeof error?.details === 'string' ? `Details: ${error.details}` : '',
+        typeof error?.hint === 'string' ? `Hint: ${error.hint}` : '',
+        typeof error?.code === 'string' ? `Code: ${error.code}` : '',
+        typeof error?.error === 'string' ? error.error : '',
+      ].filter(Boolean);
+      const detail = parts.length ? parts.join(' | ') : caught instanceof Error ? caught.message : JSON.stringify(caught);
+      setMessage(`${english ? 'Save failed' : 'No se pudo guardar'} [${saveStage}]: ${detail || 'Unknown error'}`);
     } finally {
       setSaving(false);
     }
